@@ -1,44 +1,53 @@
 # json-sanitizer
 
-> Redact secrets and personal data from JSON. JSON in, JSON out.
+> Redact secrets and personal data from json
 
-Walks any JSON value and replaces the values of sensitive keys (`password`, `token`, `apiKey`, `authorization`, `email`, `iban`, …) with `"[REDACTED]"`. Keys match at any depth and in any case style: `apiKey`, `API_KEY` and `api-key` are the same key. No dependencies.
+## Install
 
-## CLI
-
-```sh
-$ echo '{"user":"ann","password":"hunter2","session":{"token":"abc"}}' | npx json-sanitizer
-{
-  "user": "ann",
-  "password": "[REDACTED]",
-  "session": "[REDACTED]"
-}
-
-$ json-sanitizer input.json --key taxId > clean.json
+```
+$ yarn add george-aidonidis/json-sanitizer
 ```
 
-## API
+## Usage
 
 ```js
 const {sanitize, sanitizeJson} = require('json-sanitizer');
+const json = `
+	{"user": {"name": "John Doe", "email": "john@doe.com", "apiKey": "abc123"}}
+`;
 
-sanitize({email: 'ann@example.com', id: 1});
-//=> {email: '[REDACTED]', id: 1}
+sanitizeJson(json, {indent: 0});
+//=> '{"user":{"name":"John Doe","email":"[REDACTED]","apiKey":"[REDACTED]"}}'
 
-sanitizeJson('{"apiKey":"abc"}', {indent: 0});
-//=> '{"apiKey":"[REDACTED]"}'
+sanitize({password: 'hunter2', taxId: '123'}, {keys: ['taxId'], replacement: '***'});
+//=> { password: '***', taxId: '***' }
+```
+
+Keys are matched at any depth and in any case style: `apiKey`, `API_KEY` and `api-key` are the same key. The input is never mutated.
+
+### CLI
+
+```
+$ echo '{"user": "john", "password": "hunter2"}' | json-sanitizer
+$ json-sanitizer input.json --key taxId > clean.json
 ```
 
 ### Options
 
-| Option | Default | |
+| Option | Default | Description |
 |---|---|---|
 | `keys` | `[]` | Extra keys to redact, added to `DEFAULT_KEYS` |
 | `replacement` | `'[REDACTED]'` | Value written in place of a redacted one |
 | `indent` | `2` | `sanitizeJson` only: `JSON.stringify` indentation |
 
-The input is never mutated. If a sensitive key holds an object or array, the whole value is redacted.
+## Contributing
+
+1. Fork it (<https://github.com/george-aidonidis/json-sanitizer/fork>)
+2. Create your feature branch (git checkout -b feature/fooBar)
+3. Commit your changes (git commit -am 'Add some fooBar')
+4. Push to the branch (git push origin feature/fooBar)
+5. Create a new Pull Request
 
 ## License
 
-MIT © George Aidonidis
+[MIT](./license) © [George Aidonidis](https://iamgeorge.dev)
