@@ -40,6 +40,15 @@ $ jsanitize input.json --key taxId > clean.json
 | `replacement` | `'[REDACTED]'` | Value written in place of a redacted one |
 | `indent` | `2` | `sanitizeJson` only: `JSON.stringify` indentation |
 
+<details>
+<summary>Default keys</summary>
+
+`password`, `passwd`, `pwd`, `secret`, `clientsecret`, `token`, `accesstoken`, `refreshtoken`, `idtoken`, `apikey`, `privatekey`, `authorization`, `auth`, `cookie`, `setcookie`, `session`, `sessionid`, `email`, `phone`, `ssn`, `creditcard`, `cardnumber`, `cvv`, `iban`
+
+Matching ignores case, `-`, `_` and spaces, so `api_key`, `API-KEY` and `apiKey` all match `apikey`.
+
+</details>
+
 ## Contributing
 
 1. Fork it (<https://github.com/george-aidonidis/jsanitize/fork>)
