@@ -1,17 +1,17 @@
-# json-sanitizer
+# jsanitize
 
 > Redact secrets and personal data from json
 
 ## Install
 
 ```
-$ yarn add george-aidonidis/json-sanitizer
+$ yarn add george-aidonidis/jsanitize
 ```
 
 ## Usage
 
 ```js
-const {sanitize, sanitizeJson} = require('json-sanitizer');
+const {sanitize, sanitizeJson} = require('jsanitize');
 const json = `
 	{"user": {"name": "John Doe", "email": "john@doe.com", "apiKey": "abc123"}}
 `;
@@ -28,8 +28,8 @@ Keys are matched at any depth and in any case style: `apiKey`, `API_KEY` and `ap
 ### CLI
 
 ```
-$ echo '{"user": "john", "password": "hunter2"}' | json-sanitizer
-$ json-sanitizer input.json --key taxId > clean.json
+$ echo '{"user": "john", "password": "hunter2"}' | jsanitize
+$ jsanitize input.json --key taxId > clean.json
 ```
 
 ### Options
@@ -42,7 +42,7 @@ $ json-sanitizer input.json --key taxId > clean.json
 
 ## Contributing
 
-1. Fork it (<https://github.com/george-aidonidis/json-sanitizer/fork>)
+1. Fork it (<https://github.com/george-aidonidis/jsanitize/fork>)
 2. Create your feature branch (git checkout -b feature/fooBar)
 3. Commit your changes (git commit -am 'Add some fooBar')
 4. Push to the branch (git push origin feature/fooBar)

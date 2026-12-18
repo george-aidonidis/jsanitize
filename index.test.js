@@ -39,7 +39,7 @@ test('sanitizeJson: JSON in, JSON out; throws on invalid JSON', () => {
 });
 
 test('CLI reads stdin and writes redacted JSON', () => {
-	const out = execFileSync('node', ['bin/json-sanitizer.js', '-k', 'name'], {input: '{"name":"Ann","password":"p","ok":true}'});
+	const out = execFileSync('node', ['bin/jsanitize.js', '-k', 'name'], {input: '{"name":"Ann","password":"p","ok":true}'});
 	assert.deepEqual(JSON.parse(out), {name: '[REDACTED]', password: '[REDACTED]', ok: true});
 });
 

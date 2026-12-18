@@ -14,7 +14,7 @@ const {values, positionals} = parseArgs({
 });
 
 if (values.help) {
-	console.log('Usage: json-sanitizer [file] [--key extraKey ...]\nReads JSON from file or stdin, writes redacted JSON to stdout.');
+	console.log('Usage: jsanitize [file] [--key extraKey ...]\nReads JSON from file or stdin, writes redacted JSON to stdout.');
 	process.exit(0);
 }
 
@@ -22,6 +22,6 @@ try {
 	const input = fs.readFileSync(positionals[0] ?? 0, 'utf8');
 	process.stdout.write(sanitizeJson(input, {keys: values.key}) + '\n');
 } catch (error) {
-	console.error(`json-sanitizer: ${error.message}`);
+	console.error(`jsanitize: ${error.message}`);
 	process.exit(1);
 }
