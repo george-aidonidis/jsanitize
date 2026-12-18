@@ -37,11 +37,9 @@ function sanitize(value, options = {}) {
 	const walk = node => {
 		if (Array.isArray(node)) return node.map(walk);
 		if (node === null || typeof node !== 'object') return node;
-		const out = {};
-		for (const [key, child] of Object.entries(node)) {
-			out[key] = keys.has(normalize(key)) ? replacement : walk(child);
-		}
-		return out;
+		return Object.fromEntries(
+			Object.entries(node).map(([key, child]) => [key, keys.has(normalize(key)) ? replacement : walk(child)]),
+		);
 	};
 
 	return walk(value);

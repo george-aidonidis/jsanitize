@@ -42,3 +42,10 @@ test('CLI reads stdin and writes redacted JSON', () => {
 	const out = execFileSync('node', ['bin/json-sanitizer.js', '-k', 'name'], {input: '{"name":"Ann","password":"p","ok":true}'});
 	assert.deepEqual(JSON.parse(out), {name: '[REDACTED]', password: '[REDACTED]', ok: true});
 });
+
+test('keeps a "__proto__" key as plain data instead of changing the prototype', () => {
+	const out = sanitize(JSON.parse('{"__proto__":{"polluted":true}}'));
+	assert.equal(Object.getPrototypeOf(out), Object.prototype);
+	assert.deepEqual(Object.keys(out), ['__proto__']);
+	assert.equal({}.polluted, undefined);
+});

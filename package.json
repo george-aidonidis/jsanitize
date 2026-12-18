@@ -17,7 +17,7 @@
 		"bin"
 	],
 	"engines": {
-		"node": ">=18"
+		"node": ">=18.11"
 	},
 	"scripts": {
 		"test": "node --test"
