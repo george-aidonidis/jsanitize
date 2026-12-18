@@ -1,0 +1,33 @@
+{
+	"name": "json-sanitizer",
+	"version": "0.1.0",
+	"description": "Redact secrets and personal data from JSON: JSON in, JSON out",
+	"license": "MIT",
+	"repository": "george-aidonidis/json-sanitizer",
+	"author": {
+		"name": "George Aidonidis",
+		"url": "https://iamgeorge.dev"
+	},
+	"main": "index.js",
+	"bin": {
+		"json-sanitizer": "bin/json-sanitizer.js"
+	},
+	"files": [
+		"index.js",
+		"bin"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"test": "node --test"
+	},
+	"keywords": [
+		"json",
+		"sanitize",
+		"redact",
+		"pii",
+		"secrets",
+		"logging"
+	]
+}
