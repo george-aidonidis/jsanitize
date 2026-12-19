@@ -5,11 +5,11 @@
 ## Install
 
 ```
-$ npm install github:george-aidonidis/jsanitize
+npm install github:george-aidonidis/jsanitize
 ```
 
 ```
-$ yarn add github:george-aidonidis/jsanitize
+yarn add github:george-aidonidis/jsanitize
 ```
 
 ## Usage
