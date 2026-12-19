@@ -1,5 +1,7 @@
 # jsanitize
 
+[![ci](https://github.com/george-aidonidis/jsanitize/actions/workflows/ci.yml/badge.svg)](https://github.com/george-aidonidis/jsanitize/actions/workflows/ci.yml)
+
 > Redact secrets and personal data from json
 
 ## Install
