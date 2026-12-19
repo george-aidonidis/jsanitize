@@ -1,33 +1,39 @@
 {
-	"name": "jsanitize",
-	"version": "0.1.0",
-	"description": "Redact secrets and personal data from JSON: JSON in, JSON out",
-	"license": "MIT",
-	"repository": "george-aidonidis/jsanitize",
-	"author": {
-		"name": "George Aidonidis",
-		"url": "https://iamgeorge.dev"
-	},
-	"main": "index.js",
-	"bin": {
-		"jsanitize": "bin/jsanitize.js"
-	},
-	"files": [
-		"index.js",
-		"bin"
-	],
-	"engines": {
-		"node": ">=18.11"
-	},
-	"scripts": {
-		"test": "node --test"
-	},
-	"keywords": [
-		"json",
-		"sanitize",
-		"redact",
-		"pii",
-		"secrets",
-		"logging"
-	]
+  "name": "jsanitize",
+  "version": "0.1.0",
+  "description": "Redact secrets and personal data from JSON: JSON in, JSON out",
+  "license": "MIT",
+  "repository": "george-aidonidis/jsanitize",
+  "type": "commonjs",
+  "author": {
+    "name": "George Aidonidis",
+    "url": "https://iamgeorge.dev"
+  },
+  "main": "index.js",
+  "bin": {
+    "jsanitize": "bin/jsanitize.js"
+  },
+  "files": [
+    "index.js",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18.11"
+  },
+  "scripts": {
+    "lint": "biome check",
+    "format": "biome check --write",
+    "test": "node --test"
+  },
+  "keywords": [
+    "json",
+    "sanitize",
+    "redact",
+    "pii",
+    "secrets",
+    "logging"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11"
+  }
 }
