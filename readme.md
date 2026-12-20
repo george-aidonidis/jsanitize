@@ -5,25 +5,28 @@
 ## Install
 
 ```
-$ npm install github:george-aidonidis/jsanitize
+npm install github:george-aidonidis/jsanitize
 ```
 
 ```
-$ yarn add github:george-aidonidis/jsanitize
+yarn add github:george-aidonidis/jsanitize
 ```
 
 ## Usage
 
 ```js
-const {sanitize, sanitizeJson} = require('jsanitize');
+const {sanitize, sanitizeJson} = require('jsanitize')
 const json = `
 	{"user": {"name": "John Doe", "email": "john@doe.com", "apiKey": "abc123"}}
-`;
+`
 
-sanitizeJson(json, {indent: 0});
+sanitizeJson(json, {indent: 0})
 //=> '{"user":{"name":"John Doe","email":"[REDACTED]","apiKey":"[REDACTED]"}}'
 
-sanitize({password: 'hunter2', taxId: '123'}, {keys: ['taxId'], replacement: '***'});
+sanitize(
+  {password: 'hunter2', taxId: '123'},
+  {keys: ['taxId'], replacement: '***'},
+)
 //=> { password: '***', taxId: '***' }
 ```
 
@@ -38,11 +41,11 @@ $ jsanitize input.json --key taxId > clean.json
 
 ### Options
 
-| Option | Default | Description |
-|---|---|---|
-| `keys` | `[]` | Extra keys to redact, added to `DEFAULT_KEYS` |
-| `replacement` | `'[REDACTED]'` | Value written in place of a redacted one |
-| `indent` | `2` | `sanitizeJson` only: `JSON.stringify` indentation |
+| Option        | Default        | Description                                       |
+| ------------- | -------------- | ------------------------------------------------- |
+| `keys`        | `[]`           | Extra keys to redact, added to `DEFAULT_KEYS`     |
+| `replacement` | `'[REDACTED]'` | Value written in place of a redacted one          |
+| `indent`      | `2`            | `sanitizeJson` only: `JSON.stringify` indentation |
 
 <details>
 <summary>Default keys</summary>
